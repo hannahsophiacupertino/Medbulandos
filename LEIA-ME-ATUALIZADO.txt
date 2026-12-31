@@ -1,0 +1,20 @@
+MEDBULANDOS — VERSÃO BÁSICA
+
+ARQUIVOS
+- index.html: site atualizado. Participantes digitam apenas o nome.
+- supabase-migracao-entrada-sem-codigo.sql: ajuste no projeto Supabase existente.
+
+ORDEM
+1. No Supabase atual, abra SQL Editor > New query.
+2. Cole e execute TODO o conteúdo de supabase-migracao-entrada-sem-codigo.sql.
+3. No Authentication > Sign In / Providers, habilite Anonymous Sign-Ins.
+4. Abra index.html e conecte usando Project URL e a chave pública (anon/publishable) do MESMO projeto.
+5. Cada participante entra digitando somente o nome.
+
+IMPORTANTE
+- Não crie outro projeto Supabase.
+- Não use a chave service_role no site.
+- Sem senha/código, qualquer pessoa com o link pode usar o nome de outra.
+- Se a pessoa limpar os dados do navegador ou trocar de aparelho, poderá perder a identidade anônima e criar outro cadastro.
+- A migração não apaga membros nem lançamentos existentes.
+- A área administrativa só aparece para contas que já tenham is_admin=true. Se sua conta ainda não estiver marcada como administradora, será necessário configurar isso depois de confirmar qual cadastro é o seu.
