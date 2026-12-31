@@ -153,4 +153,27 @@ $('postForm').addEventListener('submit',async e=>{e.preventDefault();const capti
 async function refresh(){const [m,d,e,c,me]=await Promise.all([sb.from('members').select('user_id,name,photo,created_at').order('name'),sb.from('study_days').select('*'),sb.from('special_events').select('*'),sb.from('app_settings').select('*').eq('id',1).single(),sb.from('members').select('*').eq('user_id',user.id).single()]);for(const x of [m,d,e,c,me])if(x.error)throw x.error;people=m.data;entries=d.data;events=e.data;bonusFrom=c.data.bonus_from;pauseStart=c.data.pause_start;pauseEnd=c.data.pause_end;pauseMessage=c.data.pause_message||'';$('pauseStart').value=localDateTime(pauseStart);$('pauseEnd').value=localDateTime(pauseEnd);$('pauseMessage').value=pauseMessage;renderPauseStatus();profile=me.data;isAdmin=profile.is_admin;$('profileName').value=profile.name;$('profileNavPhoto').src=profile.photo||'';$('profileNavPhoto').classList.toggle('hidden',!profile.photo);$('profileNavLabel').textContent=profile.name||'Meu perfil';$('adminPanel').classList.toggle('hidden',!isAdmin);$('adminNav').classList.toggle('hidden',!isAdmin);if(activePage==='admin'&&!isAdmin)selectPage('ranking');draw();if(isAdmin)await loadAdminUsers();}
 async function startApp(){activePage='ranking';selectPage('ranking');await refresh();show('topNav',true);show('app',true);show('auth',false);say('Ranking atualizado.');if(channel)await sb.removeChannel(channel);channel=sb.channel('medbulandos-live').on('postgres_changes',{event:'*',schema:'public'},()=>refresh().then(()=>{if(activePage==='materials')return loadMaterials();if(activePage==='community')return loadCommunity()}).catch(e=>say('Falha ao atualizar: '+e.message))).subscribe();$('day').dispatchEvent(new Event('change'));}
 for(const [key,title] of [['dia','🏆 Diário'],['semana','📅 Semanal'],['mes','🗓️ Mensal'],['total','👑 Total']]){const b=document.createElement('button');b.textContent=title;b.dataset.tab=key;b.setAttribute('aria-pressed',key===tab);b.onclick=()=>{tab=key;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.tab===key));draw()};$('tabs').append(b)}$('ref').onchange=draw;
+</script><!-- Tema Medbulandos: logo, lilás e verde -->
+<style>
+:root{--ac:#6d4fa8;--ac2:#ad8fd4;--soft:#f1ebfa;--line:rgba(109,79,168,.18)}
+.site-header{border-bottom:3px solid;border-image:linear-gradient(90deg,#ad8fd4,#7ed6a4) 1}
+.site-brand{display:flex;align-items:center;gap:10px}
+.site-brand img{width:48px;height:48px;border-radius:50%}
+.app-nav button[aria-current=page]:after{background:linear-gradient(90deg,#ad8fd4,#7ed6a4)}
+#msg{color:#a9ecc7}
+.xp{color:#1f7a52}
+section h2,details summary{color:#122653}
+section{border-top:4px solid #ad8fd4}
+.avatar{border:2px solid #7ed6a4}
+.nav-avatar{border-color:#7ed6a4}
+.auth-mark{width:150px;height:150px;background:none}
+.auth-mark img{width:100%;height:100%}
+.auth-brand{flex-direction:column;text-align:center}
+.auth-kicker{color:#1f7a52}
+</style>
+<script>
+(()=>{const logo=()=>Object.assign(new Image(),{src:'/logo.png',alt:'Logo do Medbulandos'});
+document.querySelector('.site-brand').prepend(logo());
+document.querySelector('.auth-mark').replaceChildren(logo());
+document.head.append(Object.assign(document.createElement('link'),{rel:'icon',href:'/logo.png'}));})();
 </script></body></html>
