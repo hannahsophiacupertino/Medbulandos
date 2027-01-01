@@ -23,8 +23,32 @@ label{display:block;font-size:.82rem;font-weight:700;color:#454d5c;margin:13px 0
 .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.auth-mark{width:46px;height:46px;border-radius:15px;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-size:1.45rem;font-weight:900}.auth-kicker{color:var(--ac);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.auth-switch{text-align:center;color:var(--mut);font-size:.9rem;margin:18px 0 0}.auth-switch button{width:auto;padding:0;border:0;background:none;color:var(--ac);font-weight:800}.auth-switch button:hover{text-decoration:underline;transform:none}.forgot-link{display:block;width:auto;margin:10px 0 0 auto;padding:3px 0;border:0;background:transparent;color:var(--ac);font-size:.86rem;font-weight:700;text-align:right}.forgot-link:hover{text-decoration:underline;transform:none}.auth-note{font-size:.84rem;color:var(--mut);line-height:1.55;margin-top:12px}
 .site-header{width:100%;background:rgba(5,15,39,.88);border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 8px 28px rgba(2,8,25,.18)}.header-inner{max-width:1180px;min-height:76px;margin:auto;padding:0 28px;display:flex;align-items:center;gap:42px}.site-brand{margin:0;color:#fff;font-size:1.48rem;font-weight:750;letter-spacing:-.055em;white-space:nowrap}.app-nav{display:flex;align-items:center;gap:30px;flex:1;min-width:0}.app-nav button{position:relative;width:auto;padding:26px 0 24px;border:0;border-radius:0;background:transparent;color:rgba(239,244,255,.78);font-size:.92rem;font-weight:550;white-space:nowrap}.app-nav button:hover{color:#fff;border-color:transparent;background:transparent;transform:none}.app-nav button[aria-current=page]{color:#fff;background:transparent;border-color:transparent;font-weight:700}.app-nav button[aria-current=page]:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#8faeff}.app-nav .nav-spacer{flex:1}.app-nav .profile-nav{margin-left:auto;color:#fff;font-weight:650}.app-nav .profile-nav{display:flex;align-items:center;gap:9px}.nav-avatar{width:30px;height:30px;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,.8);flex:none}.page-view{min-width:0}main{max-width:1040px;margin:auto;padding:26px 22px 48px}#siteTitle{font-size:1.48rem;letter-spacing:-.055em;margin:0;color:#fff}@media(max-width:700px){.header-inner{min-height:auto;padding:17px 18px 0;display:block}.site-brand{margin-bottom:10px}.app-nav{gap:24px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.app-nav::-webkit-scrollbar{display:none}.app-nav button{padding:15px 0 14px;font-size:.86rem}.app-nav .nav-spacer{display:none}.app-nav .profile-nav{margin-left:0}}
 @media(max-width:520px){main{padding:16px 12px 30px}.grid{gap:8px}.tabs{grid-template-columns:repeat(2,1fr)}section,details{padding:15px}.actions{flex-direction:column}}
+</style>
+<style id="mobile-drawer-styles">
+#mobileMenuToggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:44px;height:42px;padding:9px;border:1px solid rgba(255,255,255,.25);border-radius:11px;background:rgba(255,255,255,.08);flex:none}
+#mobileMenuToggle span{display:block;width:20px;height:2px;border-radius:2px;background:#fff}
+.mobile-menu-backdrop{display:none;position:fixed;inset:0;z-index:1000;background:rgba(4,10,28,.52)}
+.mobile-menu-backdrop.open{display:block}
+.mobile-drawer{position:absolute;top:0;right:0;width:min(82vw,320px);height:100%;padding:22px 18px;background:#101e43;box-shadow:-16px 0 40px rgba(0,0,0,.24);display:flex;flex-direction:column;gap:8px;transform:translateX(100%);transition:transform .22s ease}
+.mobile-menu-backdrop.open .mobile-drawer{transform:translateX(0)}
+.mobile-drawer-head{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:1.12rem;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.16)}
+.mobile-drawer button{width:100%;padding:13px 14px;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.07);color:#fff}
+.mobile-drawer-head button{width:38px;height:38px;padding:0;text-align:center;font-size:1.5rem;line-height:1;border:0}
+.mobile-drawer button[aria-current=page]{background:#6d4fa8;border-color:#ad8fd4;font-weight:750}
+@media(max-width:700px){
+ .header-inner{min-height:auto;padding:13px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+ .site-brand{margin:0;flex:1;min-width:0}
+ #mobileMenuToggle{display:flex}
+ .app-nav{order:3;flex:0 0 calc(100% + 32px);width:calc(100% + 32px);gap:24px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+ .app-nav::-webkit-scrollbar{display:none}
+ .app-nav button{padding:13px 0 12px;font-size:.86rem}
+ #topNav [data-page="lancar"],#topNav [data-page="rules"],#topNav [data-page="admin"]{display:none}
+ .app-nav .profile-nav{margin-left:0}
+}
+@media(min-width:701px){.mobile-menu-backdrop{display:none!important}}
+@media(prefers-reduced-motion:reduce){.mobile-drawer{transition:none}}
 </style></head>
-<body><header class="site-header"><div class="header-inner"><h1 id="siteTitle" class="site-brand">Medbulandos</h1><nav id="topNav" class="app-nav hidden" aria-label="Navegação principal"><button type="button" data-page="ranking" aria-current="page">Ranking</button><button type="button" data-page="lancar">Estudos</button><button type="button" data-page="materials">Materiais</button><button type="button" data-page="community">Mural</button><button type="button" data-page="rules">Regras de XP</button><button type="button" data-page="admin" id="adminNav" class="hidden">Administração</button><button type="button" data-page="profile" class="profile-nav"><img id="profileNavPhoto" class="nav-avatar hidden" alt="Sua foto de perfil"><span id="profileNavLabel">Meu perfil</span></button></nav></div></header><main>
+<body><header class="site-header"><div class="header-inner"><h1 id="siteTitle" class="site-brand">Medbulandos</h1><button id="mobileMenuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileDrawer"><span></span><span></span><span></span></button><nav id="topNav" class="app-nav hidden" aria-label="Navegação principal"><button type="button" data-page="ranking" aria-current="page">Ranking</button><button type="button" data-page="lancar">Estudos</button><button type="button" data-page="materials">Materiais</button><button type="button" data-page="community">Mural</button><button type="button" data-page="rules">Regras de XP</button><button type="button" data-page="admin" id="adminNav" class="hidden">Administração</button><button type="button" data-page="profile" class="profile-nav"><img id="profileNavPhoto" class="nav-avatar hidden" alt="Sua foto de perfil"><span id="profileNavLabel">Meu perfil</span></button></nav></div></header><div id="mobileMenuBackdrop" class="mobile-menu-backdrop" aria-hidden="true"><aside id="mobileDrawer" class="mobile-drawer" aria-label="Menu secundário"><div class="mobile-drawer-head"><strong>Menu</strong><button id="mobileMenuClose" type="button" aria-label="Fechar menu">×</button></div><button type="button" data-drawer-page="lancar">Estudos</button><button type="button" data-drawer-page="rules">Regras de XP</button><button type="button" data-drawer-page="admin" id="mobileAdminNav" class="hidden">Administração</button></aside></div><main>
 <div id="msg" role="status">Conectando ao ranking...</div>
 <div id="auth" class="panel">
 <div class="auth-brand"><div class="auth-mark">M</div><div><div class="auth-kicker">Medbulandos</div><h1>Seu progresso, em primeiro lugar.</h1></div></div>
@@ -176,4 +200,43 @@ section{border-top:4px solid #ad8fd4}
 document.querySelector('.site-brand').prepend(logo());
 document.querySelector('.auth-mark').replaceChildren(logo());
 document.head.append(Object.assign(document.createElement('link'),{rel:'icon',href:'/logo.png'}));})();
+</script>
+<script id="mobile-drawer-script">
+(()=> {
+ const toggle=document.getElementById('mobileMenuToggle');
+ const backdrop=document.getElementById('mobileMenuBackdrop');
+ const close=document.getElementById('mobileMenuClose');
+ const adminTop=document.getElementById('adminNav');
+ const adminDrawer=document.getElementById('mobileAdminNav');
+ const topNav=document.getElementById('topNav');
+ if(!toggle||!backdrop||!close||!topNav)return;
+ const setOpen=open=>{
+  backdrop.classList.toggle('open',open);
+  backdrop.setAttribute('aria-hidden',String(!open));
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+  document.body.style.overflow=open?'hidden':'';
+ };
+ toggle.addEventListener('click',()=>setOpen(!backdrop.classList.contains('open')));
+ close.addEventListener('click',()=>setOpen(false));
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop)setOpen(false)});
+ backdrop.querySelectorAll('[data-drawer-page]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   if(button.dataset.drawerPage==='admin'&&adminTop?.classList.contains('hidden'))return;
+   if(typeof selectPage==='function')selectPage(button.dataset.drawerPage);
+   backdrop.querySelectorAll('[data-drawer-page]').forEach(b=>b.removeAttribute('aria-current'));
+   button.setAttribute('aria-current','page');
+   setOpen(false);
+  });
+ });
+ const syncVisibility=()=>{
+  toggle.style.display=topNav.classList.contains('hidden')?'none':'';
+  if(adminTop&&adminDrawer)adminDrawer.classList.toggle('hidden',adminTop.classList.contains('hidden'));
+ };
+ new MutationObserver(syncVisibility).observe(topNav,{attributes:true,attributeFilter:['class']});
+ if(adminTop)new MutationObserver(syncVisibility).observe(adminTop,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+ window.addEventListener('resize',()=>{if(window.innerWidth>700)setOpen(false)});
+ syncVisibility();
+})();
 </script></body></html>
